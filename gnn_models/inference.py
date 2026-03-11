@@ -1,26 +1,20 @@
 """
 PeachBot BioSentinel
-GNN Inference Pipeline
-
-Runs outbreak detection using the trained GNN model.
-
-Author: Swapin Vidya
+Temporal GNN Inference
 """
 
 import torch
 import numpy as np
-from torch.mtia import graph
+
 from gnn_models.gnn_architecture import create_model
 from simulation.synthetic_graph_generator import generate_graph
 from bio_sentinel.feature_builder import build_node_features
 
 
 def graph_to_tensors(graph):
-    """
-    Convert NetworkX graph to tensors
-    """
 
     nodes = list(graph.nodes)
+
     node_index = {node: i for i, node in enumerate(nodes)}
 
     num_nodes = len(nodes)
@@ -28,19 +22,31 @@ def graph_to_tensors(graph):
     adjacency = np.zeros((num_nodes, num_nodes))
 
     for edge in graph.edges:
+
         i = node_index[edge[0]]
         j = node_index[edge[1]]
 
         adjacency[i][j] = 1
         adjacency[j][i] = 1
 
-    
+    adjacency = torch.from_numpy(adjacency).float()
 
     features = build_node_features(graph)
 
-    # features = np.random.rand(num_nodes, 8)
+    return features, adjacency, nodes
 
-    return features.float(), torch.from_numpy(adjacency).float(), nodes
+
+def create_temporal_sequence(features, time_steps=5):
+
+    seq = []
+
+    for _ in range(time_steps):
+
+        noise = torch.randn_like(features) * 0.01
+
+        seq.append(features + noise)
+
+    return torch.stack(seq)
 
 
 def detect_outbreak(threshold=0.7):
@@ -51,6 +57,8 @@ def detect_outbreak(threshold=0.7):
 
     features, adjacency, nodes = graph_to_tensors(graph)
 
+    x_seq = create_temporal_sequence(features)
+
     model = create_model()
 
     model.load_state_dict(torch.load("models/biosentinel_gnn.pt"))
@@ -59,7 +67,7 @@ def detect_outbreak(threshold=0.7):
 
     with torch.no_grad():
 
-        output = model(features, adjacency)
+        output = model(x_seq, adjacency)
 
         predictions = torch.sigmoid(output)
 

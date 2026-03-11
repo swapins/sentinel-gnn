@@ -1,4 +1,12 @@
 # PeachBot BioSentinel
+![Research Status](https://img.shields.io/badge/status-experimental-orange)
+![AI Model](https://img.shields.io/badge/AI-Graph%20Neural%20Networks-blue)
+![Edge AI](https://img.shields.io/badge/Edge%20AI-enabled-green)
+![License](https://img.shields.io/badge/license-open--research-lightgrey)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Data](https://img.shields.io/badge/data-simulated-yellow)
+![Stage](https://img.shields.io/badge/project-research%20prototype-purple)
+![Open Science](https://img.shields.io/badge/Open%20Science-Research%20Project-brightgreen)
 
 ### Edge AI Early Biological Threat Detection System
 
@@ -23,6 +31,29 @@ BioSentinel proposes a **biological signal-first approach**, analyzing early ind
 * epidemiological indicators
 
 These signals are modeled using **Graph Neural Networks (GNNs)** to identify **anomalous biological network behavior that may indicate emerging outbreaks**.
+
+---
+---
+
+# ⚠️ Experimental Research System
+
+PeachBot BioSentinel is currently an **experimental research prototype**.
+
+The system is designed for **research and development purposes only** and is **not intended for real-world clinical or public health decision making**.
+
+Key limitations:
+
+• The current implementation uses **synthetic and simulated datasets** generated for experimentation.  
+• The detection models have **not been validated on real epidemiological datasets**.  
+• The system has **not undergone clinical validation or regulatory review**.  
+
+BioSentinel should therefore be considered a **research framework for exploring AI-driven biosurveillance concepts**, including:
+
+- graph-based outbreak modeling  
+- environmental pathogen monitoring  
+- edge AI biosurveillance systems  
+
+Future development may include integration with **real-world epidemiological and environmental datasets**, subject to appropriate validation and ethical review.
 
 ---
 
@@ -113,7 +144,72 @@ notebooks/           Research exploration notebooks
 docs/                Scientific documentation
 experiments/         Experiment configurations and results
 tests/               Unit tests for reproducibility
+assets/              Logos and UI assets
 ```
+
+---
+
+# Recent Updates (Control Center & Dynamic AI Pipeline)
+
+The BioSentinel platform has been expanded into a **real-time biosurveillance control center** integrating dynamic graph AI, temporal learning, and an interactive monitoring dashboard.
+
+### Temporal Graph Neural Network (T-GNN)
+
+The detection engine now models **temporal outbreak dynamics**, enabling the system to learn how biological signals evolve across time.
+
+### Heterogeneous Biosurveillance Graph
+
+The graph now contains multiple entity types:
+
+* Regions
+* Symptoms
+* Environmental signals (wastewater)
+* Pathogens
+
+This structure enables richer epidemiological modeling.
+
+### Dynamic Event Stream Processing
+
+BioSentinel can now process incoming biosurveillance events such as:
+
+* symptom reports
+* wastewater pathogen signals
+* pathogen detection events
+
+These events update the graph in real time.
+
+### BioSentinel Control Center Dashboard
+
+A new interactive monitoring interface built with Streamlit provides:
+
+* real-time **system health metrics** (CPU, memory, temperature)
+* **outbreak detection alerts**
+* **graph visualization of the biosurveillance network**
+* **geographic outbreak monitoring map**
+
+### Geographic Outbreak Monitoring
+
+Regions are displayed on a **global monitoring map** with outbreak risk indicators derived from the Graph Neural Network model.
+
+### Architecture Overview
+
+BioSentinel now follows the pipeline:
+
+```
+Simulation
+     ↓
+Event Stream
+     ↓
+Heterogeneous Graph
+     ↓
+Temporal GNN
+     ↓
+Detection
+     ↓
+Dashboard
+```
+
+This architecture supports **edge AI biosurveillance deployments on low-resource hardware such as SBC devices**.
 
 ---
 
@@ -122,7 +218,7 @@ tests/               Unit tests for reproducibility
 ### 1. Clone the Repository
 
 ```
-git clone https://github.com/yourusername/peachbot-biosentinel.git
+git clone https://github.com/swapins/peachbot-biosentinel.git
 cd peachbot-biosentinel
 ```
 
@@ -159,7 +255,7 @@ Synthetic outbreak data can be generated using the simulator:
 python simulation/outbreak_simulator.py
 ```
 
-This will generate **simulated biological signals and outbreak scenarios** for experimentation.
+This generates **simulated biological signals and outbreak scenarios** for experimentation.
 
 ---
 
@@ -175,6 +271,23 @@ The pipeline performs:
 2. graph construction
 3. outbreak prediction
 4. anomaly detection
+
+---
+
+# Running the Dashboard
+
+To launch the BioSentinel Control Center:
+
+```
+streamlit run bio_sentinel/dashboard.py
+```
+
+The dashboard provides:
+
+* system health monitoring
+* biosurveillance graph visualization
+* outbreak alert panel
+* geographic monitoring map
 
 ---
 
@@ -198,7 +311,7 @@ docs/edge_deployment.md
 
 # Research Applications
 
-BioSentinel can support research in:
+BioSentinel supports research in:
 
 * early pandemic detection
 * wastewater epidemiology
@@ -231,17 +344,24 @@ CONTRIBUTING.md
 # License
 
 This project is released under an **open-source research license**.
+
 See the `LICENSE` file for details.
 
 ---
 
 # Author
 
-**Swapin Vidya** — Founder of the PeachBot Medi AI initiative and an independent researcher working at the intersection of artificial intelligence, bioinformatics, and edge computing for healthcare. His work focuses on developing open, reproducible AI systems for early biological threat detection, biosurveillance, and low-resource healthcare environments. The PeachBot BioSentinel project is part of his broader effort to build scalable, privacy-preserving medical AI infrastructure that can support early outbreak detection using environmental, microbial, and epidemiological data.
+**Swapin Vidya** — Founder of the PeachBot Medi AI initiative and an independent researcher working at the intersection of artificial intelligence, bioinformatics, and edge computing for healthcare.
+
+His work focuses on developing **open, reproducible AI systems for early biological threat detection, biosurveillance, and low-resource healthcare environments**.
+
+The **PeachBot BioSentinel project** is part of his broader effort to build **scalable, privacy-preserving medical AI infrastructure** that can support early outbreak detection using environmental, microbial, and epidemiological data.
+
+---
 
 # Citation
 
-If you use **PeachBot BioSentinel** in your research, software, or publications, please cite the repository as:
+If you use **PeachBot BioSentinel** in research, software, or publications, please cite:
 
 ```
 Vidya, S. (2026). PeachBot BioSentinel: Edge AI Early Biological Threat Detection System. 
@@ -249,9 +369,7 @@ PeachBot Medi AI Research Initiative.
 GitHub repository: https://github.com/swapins/peachbot-biosentinel
 ```
 
-You can also use the citation metadata provided in the `CITATION.cff` file included in this repository.
-
-## BibTeX
+### BibTeX
 
 ```bibtex
 @software{vidya2026biosentinel,
@@ -264,22 +382,20 @@ You can also use the citation metadata provided in the `CITATION.cff` file inclu
 }
 ```
 
-
+---
 
 # AI Assistance Disclosure
 
-Portions of this repository may include AI-assisted code generation and writing support for repetitive boilerplate components, documentation structuring, and development acceleration. All core research concepts, system architecture, experimental design, and scientific direction originate from the author and are manually reviewed, validated, and curated before inclusion. AI tools are used solely as development aids and do not replace human oversight or authorship of the underlying research ideas.
+Portions of this repository may include **AI-assisted code generation and writing support** for repetitive boilerplate components, documentation structuring, and development acceleration.
 
+All **core research concepts, system architecture, experimental design, and scientific direction originate from the author** and are manually reviewed, validated, and curated before inclusion.
 
+AI tools are used solely as development aids and do not replace human oversight or authorship of the underlying research ideas.
+
+---
 
 # PeachBot Medi AI
 
 BioSentinel is part of the **PeachBot Medi AI ecosystem**, which aims to build **AI-powered healthcare infrastructure accessible to all regions of the world**.
-
----
-
-# Citation
-
-If you use BioSentinel in research, please cite the upcoming publication once available.
 
 ---

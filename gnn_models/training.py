@@ -12,11 +12,14 @@ Author: Swapin Vidya
 PeachBot BioSentinel
 HGNN Training Pipeline
 """
+"""
+PeachBot BioSentinel
+Temporal GNN Training
+"""
 
 import torch
 import torch.optim as optim
 import torch.nn.functional as F
-import networkx as nx
 import numpy as np
 
 from gnn_models.gnn_architecture import create_model
@@ -27,6 +30,7 @@ from bio_sentinel.feature_builder import build_node_features
 def graph_to_tensors(graph):
 
     nodes = list(graph.nodes)
+
     node_index = {node: i for i, node in enumerate(nodes)}
 
     num_nodes = len(nodes)
@@ -48,13 +52,28 @@ def graph_to_tensors(graph):
     return features, adjacency
 
 
+def create_temporal_sequence(features, time_steps=5):
+
+    seq = []
+
+    for _ in range(time_steps):
+
+        noise = torch.randn_like(features) * 0.01
+
+        seq.append(features + noise)
+
+    return torch.stack(seq)
+
+
 def train():
 
-    print("Generating heterogeneous graph...")
+    print("Generating graph...")
 
     graph = generate_graph()
 
     features, adjacency = graph_to_tensors(graph)
+
+    x_seq = create_temporal_sequence(features)
 
     model = create_model()
 
@@ -68,7 +87,7 @@ def train():
 
         optimizer.zero_grad()
 
-        output = model(features, adjacency)
+        output = model(x_seq, adjacency)
 
         loss = F.mse_loss(output, labels)
 
