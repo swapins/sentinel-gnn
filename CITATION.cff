@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "PeachBot BioSentinel: Edge AI Early Biological Threat Detection System"
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+
+authors:
+  - family-names: Vidya
+    given-names: Swapin
+
+repository-code: "https://github.com/swapins/peachbot-biosentinel"
+
+abstract: >
+  PeachBot BioSentinel is an open research platform for early biological threat detection
+  using Edge AI and Graph Neural Networks. The system analyzes environmental,
+  microbial, and clinical data streams to identify emerging outbreak signals before
+  large-scale clinical detection.
+
+keywords:
+  - biosurveillance
+  - edge ai
+  - graph neural networks
+  - epidemiology
+  - bioinformatics
+  - outbreak detection
+
+license: MIT
